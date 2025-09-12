@@ -261,7 +261,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { usePostStore } from '../stores/usePostStore'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
 import Header from '@/cores/components/Header.vue'
-import Footer from '@/modules/home/components/Footer.vue'
+import Footer from '@/cores/components/Footer.vue'
 import RelatedPosts from '../components/RelatedPosts.vue'
 
 const route = useRoute()

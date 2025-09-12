@@ -85,9 +85,9 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { usePostStore } from '@/modules/post/stores/usePostStore'
-import PostCard from './PostCard.vue'
-import PostListItem from './PostListItem.vue'
-import FeaturedPost from './FeaturedPost.vue'
+import PostCard from '@/modules/post/components/PostCard.vue'
+import PostListItem from '@/modules/post/components/PostListItem.vue'
+import FeaturedPost from '@/modules/post/components/FeaturedPost.vue'
 
 const postStore = usePostStore()
 const view = ref<'grid' | 'list'>('grid')

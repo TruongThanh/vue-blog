@@ -143,7 +143,7 @@ const showMobileMenu = ref(false)
 const isAuthenticated = computed(() => auth.isAuthenticated)
 const user = computed(() => auth.getUser)
 const userInitials = computed(() => {
-    if (!user.value?.name) return 'U'
+    if (!user.value?.name) return 'N/A'
     return user.value.name.split(' ').map(n => n[0]).join('').toUpperCase()
 })
 

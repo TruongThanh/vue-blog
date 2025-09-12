@@ -41,7 +41,7 @@
 </template>
 
 <script setup lang="ts">
-import Header from '../../../cores/components/Header.vue'
+import Header from '@/cores/components/Header.vue'
 import PostList from '../components/PostList.vue'
-import Footer from '../components/Footer.vue'
+import Footer from '@/cores/components/Footer.vue'
 </script>
