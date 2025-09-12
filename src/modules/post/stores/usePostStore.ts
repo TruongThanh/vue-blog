@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { PostService } from '../services/PostService'
-import type { UIPost, APIPost, Comment, RelatedPost, PostListResponse } from '../types/post'
-import { mapAPIPostToUIPost } from '../types/post'
+import type { UIPost, APIPost, Comment, RelatedPost } from '../types/post'
+import { mapAPIPostToUIPost } from '../mappers/postMapper'
 
 export const usePostStore = defineStore('post', () => {
   // State
@@ -36,19 +36,35 @@ export const usePostStore = defineStore('post', () => {
     try {
       isLoading.value = true
       const response = await PostService.getPosts(page)
-      
-      if (response.success) {
-        const uiPosts = response.data.posts.map(mapAPIPostToUIPost)
+
+      // Defensive coding: Check if the response and its nested properties exist
+      if (response && response.success && response.data && Array.isArray(response.data)) {
+        
+        const uiPosts = response.data.map(mapAPIPostToUIPost)
+        console.log('Fetched posts:', uiPosts)
+        
         if (page === 1) {
           posts.value = uiPosts
         } else {
           posts.value.push(...uiPosts)
         }
-        meta.value = response.meta
+        
+        if (response.meta) {
+            meta.value = response.meta
+        }
+
+      } else {
+        // If the structure is not as expected, log an error.
+        // This helps in debugging if the API changes or is inconsistent.
+        throw new Error('Failed to fetch posts due to invalid API response.');
       }
+
     } catch (err: any) {
       error.value = err.message || 'Failed to fetch posts'
-      console.error('Error fetching posts:', err)
+      // Avoid logging the error twice if we threw it above
+      if (err.message !== 'Failed to fetch posts due to invalid API response.') {
+        console.error('Error fetching posts:', err)
+      }
     } finally {
       isLoading.value = false
     }
