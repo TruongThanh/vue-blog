@@ -1,5 +1,5 @@
 import { api } from '@/cores/services/api'
-import type { APIPost, PostListResponse, Comment, RelatedPost } from '../types/post'
+import type { APIPost, Comment, RelatedPost } from '../types/post'
 import { ApiResponse } from '@/cores/types/api'
 
 export const PostService = {
@@ -12,7 +12,7 @@ export const PostService = {
             ...(search && { search })
         })
         
-        return api.get<ApiResponse<PostListResponse>>(`/posts?${params}`)
+        return api.get<ApiResponse<APIPost>>(`/posts?${params}`)
     },
 
     // Get single post by slug
@@ -27,12 +27,12 @@ export const PostService = {
 
     // Get posts by category
     getPostsByCategory(category: string, page: number = 1, limit: number = 10) {
-        return api.get<ApiResponse<PostListResponse>>(`/posts/category/${category}?page=${page}&limit=${limit}`)
+        return api.get<ApiResponse<APIPost>>(`/posts/category/${category}?page=${page}&limit=${limit}`)
     },
 
     // Search posts
     searchPosts(query: string, page: number = 1, limit: number = 10) {
-        return api.get<ApiResponse<PostListResponse>>(`/posts/search?q=${encodeURIComponent(query)}&page=${page}&limit=${limit}`)
+        return api.get<ApiResponse<APIPost>>(`/posts/search?q=${encodeURIComponent(query)}&page=${page}&limit=${limit}`)
     },
 
     // Get popular posts
