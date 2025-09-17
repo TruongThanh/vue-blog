@@ -6,7 +6,7 @@
         v-model="name"
         type="text"
         id="name"
-        class="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500"
+        class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-yellow-500"
         required
         autocomplete="name"
       />
@@ -17,7 +17,7 @@
         v-model="email"
         type="email"
         id="email"
-        class="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500"
+        class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-yellow-500"
         required
         autocomplete="email"
       />
@@ -28,7 +28,7 @@
         v-model="password"
         type="password"
         id="password"
-        class="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-yellow-500"
+        class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-yellow-500"
         required
         autocomplete="new-password"
       />

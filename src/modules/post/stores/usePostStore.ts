@@ -182,6 +182,81 @@ export const usePostStore = defineStore('post', () => {
     }
   }
 
+  const createPost = async (postData: {
+    title: string;
+    slug: string;
+    excerpt: string;
+    content: string;
+    categories: number[];
+    tags: string[];
+    status: 'draft' | 'published';
+    metaTitle?: string;
+    metaDescription?: string;
+    featuredImage?: File | null;
+  }) => {
+    try {
+      isLoading.value = true
+      const response = await PostService.createPost(postData)
+      const newPost = mapAPIPostToUIPost(response.data)
+      posts.value.unshift(newPost)
+      return newPost
+    } catch (err: any) {
+      error.value = err.message || 'Failed to create post'
+      console.error('Error creating post:', err)
+      throw err
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  const updatePost = async (postId: number, postData: any) => {
+    try {
+      isLoading.value = true
+      const response = await PostService.updatePost(postId, postData)
+      const updatedPost = mapAPIPostToUIPost(response.data)
+      
+      // Update in posts array
+      const index = posts.value.findIndex(p => p.id === postId)
+      if (index !== -1) {
+        posts.value[index] = updatedPost
+      }
+      
+      // Update current post if it's the same
+      if (currentPost.value?.id === postId) {
+        currentPost.value = updatedPost
+      }
+      
+      return updatedPost
+    } catch (err: any) {
+      error.value = err.message || 'Failed to update post'
+      console.error('Error updating post:', err)
+      throw err
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  const deletePost = async (postId: number) => {
+    try {
+      isLoading.value = true
+      await PostService.deletePost(postId)
+      
+      // Remove from posts array
+      posts.value = posts.value.filter(p => p.id !== postId)
+      
+      // Clear current post if it's the deleted one
+      if (currentPost.value?.id === postId) {
+        currentPost.value = null
+      }
+    } catch (err: any) {
+      error.value = err.message || 'Failed to delete post'
+      console.error('Error deleting post:', err)
+      throw err
+    } finally {
+      isLoading.value = false
+    }
+  }
+
   const clearCurrentPost = () => {
     currentPost.value = null
     comments.value = []
@@ -225,6 +300,9 @@ export const usePostStore = defineStore('post', () => {
     unlikePost,
     likeComment,
     unlikeComment,
+    createPost,
+    updatePost,
+    deletePost,
     clearCurrentPost
   }
 })

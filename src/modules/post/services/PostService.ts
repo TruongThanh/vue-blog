@@ -94,5 +94,75 @@ export const PostService = {
     // Increment post views
     incrementViews(postId: number) {
         return api.post<ApiResponse<{ views: number }>>(`/posts/${postId}/views`)
+    },
+
+    // Create new post
+    createPost(postData: {
+        title: string;
+        slug: string;
+        excerpt: string;
+        content: string;
+        categories: number[];
+        tags: string[];
+        status: 'draft' | 'published';
+        metaTitle?: string;
+        metaDescription?: string;
+        featuredImage?: File | null;
+    }) {
+        const formData = new FormData()
+        formData.append('title', postData.title)
+        formData.append('slug', postData.slug)
+        formData.append('excerpt', postData.excerpt)
+        formData.append('content', postData.content)
+        formData.append('categories', JSON.stringify(postData.categories))
+        formData.append('tags', JSON.stringify(postData.tags))
+        formData.append('status', postData.status)
+        
+        if (postData.metaTitle) formData.append('metaTitle', postData.metaTitle)
+        if (postData.metaDescription) formData.append('metaDescription', postData.metaDescription)
+        if (postData.featuredImage) formData.append('featuredImage', postData.featuredImage)
+        
+        return api.post<ApiResponse<APIPost>>('/posts', formData, { 
+            auth: true,
+            headers: { 'Content-Type': 'multipart/form-data' }
+        })
+    },
+
+    // Update post
+    updatePost(postId: number, postData: Partial<{
+        title: string;
+        slug: string;
+        excerpt: string;
+        content: string;
+        categories: number[];
+        tags: string[];
+        status: 'draft' | 'published';
+        metaTitle?: string;
+        metaDescription?: string;
+        featuredImage?: File | null;
+    }>) {
+        const formData = new FormData()
+        
+        Object.entries(postData).forEach(([key, value]) => {
+            if (value !== undefined && value !== null) {
+                if (key === 'categories' || key === 'tags') {
+                    formData.append(key, JSON.stringify(value))
+                } else if (key === 'featuredImage' && value instanceof File) {
+                    formData.append(key, value)
+                } else if (typeof value === 'string') {
+                    formData.append(key, value)
+                }
+            }
+        })
+        
+        return api.put<ApiResponse<APIPost>>(`/posts/${postId}`, formData, { 
+            auth: true,
+            headers: { 'Content-Type': 'multipart/form-data' }
+        })
+    },
+
+    // Delete post
+    deletePost(postId: number) {
+        return api.delete<ApiResponse<{ message: string }>>(`/posts/${postId}`, { auth: true })
     }
 }
