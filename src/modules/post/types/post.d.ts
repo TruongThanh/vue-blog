@@ -3,10 +3,14 @@
 export interface UIPost {
     id: number
     title: string
+    content: string
     slug: string
     excerpt: string
     thumbnail: string
-    publishAt: string | null
+    status: string
+    metaTitle?: string
+    metaDescription?: string
+    publishedAt: string | null
     readTime: number
     views: number
     likes: number

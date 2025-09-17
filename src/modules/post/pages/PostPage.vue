@@ -1,10 +1,6 @@
 <template>
-    <div class="min-h-screen bg-gray-50">
-        <!-- Header -->
-        <Header />
-        
-        <!-- Main Content -->
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <DefaultLayout>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Loading State -->
             <div v-if="isLoading" class="max-w-4xl mx-auto">
                 <div class="animate-pulse">
@@ -248,11 +244,8 @@
                     </router-link>
                 </div>
             </div>
-        </main>
-        
-        <!-- Footer -->
-        <Footer />
-    </div>
+        </div>
+    </DefaultLayout>
 </template>
 
 <script setup lang="ts">
@@ -260,8 +253,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePostStore } from '../stores/usePostStore'
 import { useAuthStore } from '@/modules/auth/stores/useAuthStore'
-import Header from '@/cores/components/Header.vue'
-import Footer from '@/cores/components/Footer.vue'
+import DefaultLayout from '@/cores/layouts/DefaultLayout.vue'
 import RelatedPosts from '../components/RelatedPosts.vue'
 
 const route = useRoute()
